@@ -34,6 +34,10 @@ Trigonometric:
 > - sin.  
 > - cos.  
 > - tan.  
+> - asin.  
+> - acos.  
+> - atan.  
+> - atan2.  
 >  
   
 Analytic:  
@@ -61,8 +65,9 @@ Euler's identity:
 The complex.h header in the include folder is documented about what each function in this library does.  
 The example demonstrates all the functions in the library.  
   
-This piece of software is devoted to our dear cat Mimi Agata, she passed away on 12/12/2025  
+This piece of software is devoted to our dear cat Mimi Agata, she passed away on 12/12/2025 ( day/month/year )  
 Hope that you appreciate and enjoy this work.  
+Latest revision: 21/03/2026 ( day/month/year )
   
 
   
