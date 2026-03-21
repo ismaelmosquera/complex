@@ -23,6 +23,8 @@
 #include <math.h>
 #include "complex.h"
 
+#define THRESHOLD 1E-5
+
 /* Helper functions */
 
 static Complex* __ipow_(const Complex* z, int n)
@@ -160,6 +162,28 @@ double imag = cos(real(c)) * sinh(imag(c));
 return create_complex(real, imag);
 }
 
+Complex* asin_complex(const Complex* z)
+{
+Complex* i = NULL;
+Complex* one = NULL;
+Complex* aux = NULL;
+Complex* _asin = NULL;
+if(z == NULL) return NULL;
+/*
+* Split into parts in order to clarify computation
+*/
+i = create_complex(0.0, 1.0);
+one = create_complex(1.0, 0.0);
+aux = add_complex(mul_complex(i, z), sqrt_complex(sub_complex(one, square_complex(z))));
+_asin = mul_complex(scale_complex(i, -1.0), log_complex(aux));
+/* release previously allocated memory */
+destroy_complex(i);
+destroy_complex(one);
+destroy_complex(aux);
+/* and return result */
+return _asin;
+}
+
 Complex* cos_complex(const Complex* c)
 {
 	if(c == NULL) return NULL;
@@ -168,10 +192,60 @@ double imag = -sin(real(c)) * sinh(imag(c));
 	return create_complex(real, imag);
 }
 
+Complex* acos_complex(const Complex* z)
+{
+Complex* i = NULL;
+Complex* one = NULL;
+Complex* aux = NULL;
+Complex* _acos = NULL;
+if(z == NULL) return NULL;
+i = create_complex(0.0, 1.0);
+one = create_complex(1.0, 0.0);
+aux = add_complex(z, sqrt_complex(sub_complex(square_complex(z), one)));
+_acos = mul_complex(i, log_complex(aux));
+/* release previously allocated memory */
+destroy_complex(i);
+destroy_complex(one);
+destroy_complex(aux);
+/* and return result */
+return _acos;
+}
+
 Complex* tan_complex(const Complex* c)
 {
 if(c == NULL) return NULL;
 return div_complex(sin_complex(c), cos_complex(c));
+}
+
+Complex* atan_complex(const Complex* z)
+{
+if(z == NULL) return NULL;
+if(mag_complex(z) < THRESHOLD) return create_complex(0.0, 0.0);
+/* split into parts in order to clarify computation */
+Complex* i = create_complex(0.0, 1.0); /* imaginary unit */
+Complex* i2 = scale_complex(i, 1.0/2.0);
+Complex* z1 = add_complex(i, z);
+Complex* z2 = sub_complex(i, z);
+Complex* zout = mul_complex(i2, log_complex(div_complex(z1, z2)));
+
+/*
+* Release previously allocated memory */
+destroy_complex(i);
+destroy_complex(i2);
+destroy_complex(z1);
+destroy_complex(z2);
+
+/* return result */
+return zout;
+}
+
+Complex* atan2_complex(const Complex* z1, const Complex* z2)
+{
+if(z1 == NULL || z2 == NULL) return NULL;
+if(mag_complex(z2) < THRESHOLD || mag_complex(z1) < THRESHOLD) return create_complex(0.0, 0.0);
+return atan_complex(div_complex(z1, z2));
+
+
 }
 
 Complex* exp_complex(const Complex* c)

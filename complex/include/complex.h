@@ -52,8 +52,11 @@ extern "C"{
 *
 * some trigonometric functions as:
 * - sin_complex
+* - asin_complex
 * - cos_complex
 * - tan_complex
+* - atan_complex
+* - atan2_complex
 *
 * Analytic functions as:
 * -exp_complex
@@ -232,6 +235,16 @@ Complex* conjugate_complex(const Complex* c);
 Complex* sin_complex(const Complex* c);
 
 /*
+* Computes the arcsine of the complex passed as parameter.
+* param: z
+* A pointer to a complex number.
+*
+* returns: the arcsine of the complex passed as parameter or NULL if the operation cannot be done.
+*
+*/
+Complex* asin_complex(const Complex* z);
+
+/*
 * Computes the cosine for the complex number passed as parameter.
 * param: c A pointer to a complex number.
 *
@@ -241,6 +254,16 @@ Complex* sin_complex(const Complex* c);
 Complex* cos_complex(const Complex* c);
 
 /*
+* Computes the arccosine of the complex number passed as parameter.
+* param: z
+* A pointer to a complex number.
+*
+* returns: arccosine of the complex passed as parameter or NULL if the operation acannot be done.
+*
+*/
+Complex* acos_complex(const Complex* z);
+
+/*
 * Computes the tangent for the complex number passed as parameter.
 * param: c A pointer to a complex number.
 *
@@ -248,6 +271,28 @@ Complex* cos_complex(const Complex* c);
 *
 */
 Complex* tan_complex(const Complex* c);
+
+/*
+* Computes the arctangent of the complex number passed as parameter.
+* param: z
+* A pointer to a complex number instance.
+*
+* returns: arctangetnt of the complex passed as parameter or NULL if the operation cannot be done.
+*
+*/
+Complex* atan_complex(const Complex* z);
+
+/*
+* Computes the arctangent for two parameters.
+* param: z1
+* A pointer to a complex number instance.
+* param: z2
+* A pointer to a complex number instance.
+*
+* returns: atan2 or NULL if the operation cannot be done.
+*
+*/
+Complex* atan2_complex(const Complex* z1, const Complex* z2);
 
 /*
 * Computes the exponential for the complex number passed as parameter.

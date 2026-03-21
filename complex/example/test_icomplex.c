@@ -71,12 +71,20 @@ printf("mag"); print_complex(c1); printf(" = "); printf("%.2lf", mag_complex(c1)
 println();
 printf("arg"); print_complex(c1); printf(" = "); printf("%.2lf", arg_complex(c1));
 println();
+real(c1) = 3.0/8.0*pi; imag(c1) = 1.0;
 printf("sin"); print_complex(c1); printf(" = "); print_complex(sin_complex(c1));
+println();
+printf("asin"); print_complex(sin_complex(c1)); printf(" = "); print_complex(asin_complex(sin_complex(c1)));
 println();
 printf("cos"); print_complex(c1); printf(" = "); print_complex(cos_complex(c1));
 println();
+printf("acos"); print_complex(cos_complex(c1)); printf(" = "); print_complex(acos_complex(cos_complex(c1)));
+println();
 printf("tan"); print_complex(c1); printf(" = "); print_complex(tan_complex(c1));
 println();
+printf("atan"); print_complex(tan_complex(c1)); printf(" = "); print_complex(atan_complex(tan_complex(c1)));
+println();
+real(c1) = 3.0; imag(c1) = 4.0;
 c = log_complex(c1);
 printf("log"); print_complex(c1); printf(" = "); print_complex(c);
 println();
@@ -131,5 +139,6 @@ void println()
 {
 printf("\n");
 }
+
 
 /* END */
